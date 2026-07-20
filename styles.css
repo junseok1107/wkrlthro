@@ -1,0 +1,580 @@
+/* ==========================================================================
+   Design System & Color Variables
+   ========================================================================== */
+:root {
+    /* Dark Theme Colors (Default) */
+    --bg-color: #090a10;
+    --card-bg: rgba(20, 22, 39, 0.55);
+    --card-border: rgba(255, 255, 255, 0.12);
+    --text-primary: #f9fafb;
+    --text-secondary: #cbd5e1;
+    --text-muted: #6b7280;
+    
+    --primary-color: #8b5cf6; /* Violet */
+    --primary-glow: rgba(139, 92, 246, 0.45);
+    --secondary-color: #3b82f6; /* Blue */
+    --secondary-glow: rgba(59, 130, 246, 0.35);
+    
+    /* Highlight Palette for Grid Items */
+    --mbti-color: #10b981; /* Emerald */
+    --mbti-bg: rgba(16, 185, 129, 0.08);
+    --mbti-border: rgba(16, 185, 129, 0.2);
+    
+    --motto-color: #f59e0b; /* Amber */
+    --motto-bg: rgba(245, 158, 11, 0.08);
+    --motto-border: rgba(245, 158, 11, 0.2);
+    
+    --like-color: #ec4899; /* Pink */
+    --like-bg: rgba(236, 72, 153, 0.08);
+    --like-border: rgba(236, 72, 153, 0.2);
+    
+    --dislike-color: #f43f5e; /* Rose */
+    --dislike-bg: rgba(244, 63, 94, 0.08);
+    --dislike-border: rgba(244, 63, 94, 0.2);
+    
+    --input-focus: rgba(139, 92, 246, 0.35);
+    --shadow-color: rgba(0, 0, 0, 0.55);
+    --glass-blur: 24px;
+    
+    /* Layout Tokens */
+    --font-sans: 'Outfit', 'Noto Sans KR', sans-serif;
+    --border-radius: 28px;
+    --transition-smooth: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+[data-theme="light"] {
+    /* Light Theme Colors */
+    --bg-color: #f1f5f9;
+    --card-bg: rgba(255, 255, 255, 0.65);
+    --card-border: rgba(255, 255, 255, 0.5);
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #94a3b8;
+    
+    --primary-color: #7c3aed;
+    --primary-glow: rgba(124, 58, 237, 0.25);
+    --secondary-color: #2563eb;
+    --secondary-glow: rgba(37, 99, 235, 0.2);
+    
+    --mbti-color: #059669;
+    --mbti-bg: rgba(5, 150, 105, 0.06);
+    --mbti-border: rgba(5, 150, 105, 0.15);
+    
+    --motto-color: #d97706;
+    --motto-bg: rgba(217, 119, 6, 0.06);
+    --motto-border: rgba(217, 119, 6, 0.15);
+    
+    --like-color: #db2777;
+    --like-bg: rgba(219, 39, 119, 0.06);
+    --like-border: rgba(219, 39, 119, 0.15);
+    
+    --dislike-color: #e11d48;
+    --dislike-bg: rgba(225, 29, 72, 0.06);
+    --dislike-border: rgba(225, 29, 72, 0.15);
+    
+    --input-focus: rgba(124, 58, 237, 0.2);
+    --shadow-color: rgba(15, 23, 42, 0.08);
+}
+
+/* ==========================================================================
+   Reset & Base Styles
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-sans);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    transition: background-color 0.6s ease, color 0.3s ease;
+    position: relative;
+}
+
+/* ==========================================================================
+   Background Glow Orbs
+   ========================================================================== */
+.bg-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(140px);
+    z-index: -1;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+.bg-glow-1 {
+    top: -15%;
+    left: -15%;
+    width: 650px;
+    height: 650px;
+    background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
+    animation: floatOrb 22s infinite alternate ease-in-out;
+}
+
+.bg-glow-2 {
+    bottom: -15%;
+    right: -15%;
+    width: 750px;
+    height: 750px;
+    background: radial-gradient(circle, var(--secondary-glow) 0%, transparent 70%);
+    animation: floatOrb 28s infinite alternate-reverse ease-in-out;
+}
+
+@keyframes floatOrb {
+    0% { transform: translate(0, 0) scale(1); }
+    100% { transform: translate(60px, 40px) scale(1.2); }
+}
+
+/* ==========================================================================
+   Layout Container
+   ========================================================================== */
+.container {
+    width: 100%;
+    max-width: 860px;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    z-index: 1;
+}
+
+/* ==========================================================================
+   Header Styles
+   ========================================================================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-size: 1.5rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.logo-icon {
+    font-size: 1.35rem;
+    color: var(--primary-color);
+    -webkit-text-fill-color: initial;
+    background: none;
+    background-clip: initial;
+}
+
+.icon-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    color: var(--text-primary);
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    transition: var(--transition-smooth);
+    box-shadow: 0 4px 15px var(--shadow-color);
+}
+
+.icon-btn:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-color);
+    box-shadow: 0 6px 20px var(--primary-glow);
+}
+
+/* ==========================================================================
+   Profile Card Glassmorphism (Enhanced)
+   ========================================================================== */
+.profile-card {
+    background: var(--card-bg);
+    border: 1px solid var(--card-border);
+    border-radius: var(--border-radius);
+    padding: 3.5rem 3rem;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    box-shadow: 0 30px 60px var(--shadow-color);
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+/* ==========================================================================
+   Avatar Wrapper
+   ========================================================================== */
+.avatar-container {
+    display: flex;
+    justify-content: center;
+}
+
+.avatar-wrapper {
+    position: relative;
+    width: 146px;
+    height: 146px;
+    border-radius: 50%;
+    padding: 6px;
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    box-shadow: 0 12px 30px var(--primary-glow);
+    transition: var(--transition-smooth);
+}
+
+.avatar-wrapper:hover {
+    transform: scale(1.05) rotate(4deg);
+}
+
+#avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid var(--bg-color);
+    background-color: var(--bg-color);
+}
+
+.avatar-edit-badge {
+    position: absolute;
+    bottom: 2px;
+    right: 2px;
+    width: 40px;
+    height: 40px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 3px solid var(--bg-color);
+    transition: var(--transition-smooth);
+    box-shadow: 0 5px 12px rgba(0,0,0,0.35);
+}
+
+.avatar-edit-badge:hover {
+    background-color: var(--secondary-color);
+    transform: scale(1.15);
+}
+
+/* ==========================================================================
+   Name & Typing Effect Title
+   ========================================================================== */
+.name-section {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.name-section h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    outline: none;
+    transition: var(--transition-smooth);
+    display: inline-block;
+    padding: 0.2rem 1.2rem;
+    border-radius: 12px;
+}
+
+.typing-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 24px;
+}
+
+.subtitle {
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+/* Cursor style & blink animation */
+.cursor {
+    font-weight: bold;
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-left: 2px;
+    animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* ==========================================================================
+   Info Grid & Glassmorphism Box Cards (With Floating Hover Effect)
+   ========================================================================== */
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+}
+
+/* Base Glassmorphism Info Card */
+.info-item {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 1.4rem 1.6rem;
+    border-radius: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
+    transition: var(--transition-smooth);
+    box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] .info-item {
+    background: rgba(255, 255, 255, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+/* Floating Hover Animation (둥실 떠오르는 효과) */
+.info-item:hover {
+    transform: translateY(-8px) scale(1.02);
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.15);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.25), 
+                0 0 18px var(--primary-glow);
+}
+
+[data-theme="light"] .info-item:hover {
+    background: rgba(255, 255, 255, 0.8);
+    border-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+}
+
+.info-label {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.info-label i {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+}
+
+.info-value {
+    font-size: 1.08rem;
+    color: var(--text-primary);
+    font-weight: 600;
+    line-height: 1.55;
+    outline: none;
+    padding: 0.4rem 0.6rem;
+    border-radius: 10px;
+    min-height: 36px;
+    transition: var(--transition-smooth);
+}
+
+/* Custom Highlighted Color Themes for Info Cards */
+
+/* MBTI Highlight Card */
+.info-item.item-highlight-mbti {
+    background: var(--mbti-bg);
+    border-color: var(--mbti-border);
+}
+.info-item.item-highlight-mbti .info-label i,
+.info-item.item-highlight-mbti .info-label span {
+    color: var(--mbti-color);
+}
+.info-item.item-highlight-mbti:hover {
+    border-color: var(--mbti-color);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 
+                0 0 20px rgba(16, 185, 129, 0.25);
+}
+
+/* Motto Highlight Card */
+.info-item.item-highlight-motto {
+    background: var(--motto-bg);
+    border-color: var(--motto-border);
+}
+.info-item.item-highlight-motto .info-label i,
+.info-item.item-highlight-motto .info-label span {
+    color: var(--motto-color);
+}
+.info-item.item-highlight-motto:hover {
+    border-color: var(--motto-color);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 
+                0 0 20px rgba(245, 158, 11, 0.25);
+}
+
+/* Like Highlight Card */
+.info-item.item-highlight-like {
+    background: var(--like-bg);
+    border-color: var(--like-border);
+}
+.info-item.item-highlight-like .info-label i,
+.info-item.item-highlight-like .info-label span {
+    color: var(--like-color);
+}
+.info-item.item-highlight-like:hover {
+    border-color: var(--like-color);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 
+                0 0 20px rgba(236, 72, 153, 0.25);
+}
+
+/* Dislike Highlight Card */
+.info-item.item-highlight-dislike {
+    background: var(--dislike-bg);
+    border-color: var(--dislike-border);
+}
+.info-item.item-highlight-dislike .info-label i,
+.info-item.item-highlight-dislike .info-label span {
+    color: var(--dislike-color);
+}
+.info-item.item-highlight-dislike:hover {
+    border-color: var(--dislike-color);
+    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.22), 
+                0 0 20px rgba(244, 63, 94, 0.25);
+}
+
+/* ==========================================================================
+   Editing Mode Active Styling
+   ========================================================================== */
+.edit-active .editable {
+    cursor: text;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px dashed var(--primary-color);
+    animation: pulseBorder 2s infinite ease-in-out;
+}
+
+[data-theme="light"] .edit-active .editable {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+.edit-active .editable:focus {
+    background: rgba(255, 255, 255, 0.08);
+    border: 1.5px solid var(--primary-color);
+    box-shadow: 0 0 12px var(--input-focus);
+    animation: none;
+}
+
+[data-theme="light"] .edit-active .editable:focus {
+    background: rgba(255, 255, 255, 1);
+}
+
+.editable:empty:before {
+    content: attr(data-placeholder);
+    color: var(--text-muted);
+    font-style: italic;
+    font-weight: 300;
+}
+
+@keyframes pulseBorder {
+    0% { border-color: rgba(139, 92, 246, 0.3); }
+    50% { border-color: rgba(139, 92, 246, 0.9); }
+    100% { border-color: rgba(139, 92, 246, 0.3); }
+}
+
+/* ==========================================================================
+   Action Buttons Section
+   ========================================================================== */
+.actions-section {
+    display: flex;
+    justify-content: center;
+    margin-top: 0.5rem;
+}
+
+.btn {
+    font-family: var(--font-sans);
+    font-size: 1.05rem;
+    font-weight: 700;
+    padding: 0.95rem 2.4rem;
+    border-radius: 100px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+    transition: var(--transition-smooth);
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 15px 35px var(--primary-glow);
+    filter: brightness(1.12);
+}
+
+.btn-save-active {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    box-shadow: 0 12px 30px rgba(16, 185, 129, 0.35);
+}
+.btn-save-active:hover {
+    box-shadow: 0 15px 35px rgba(16, 185, 129, 0.45);
+}
+
+/* ==========================================================================
+   Footer
+   ========================================================================== */
+footer {
+    text-align: center;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.5px;
+    padding: 1rem 0;
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+@media (max-width: 768px) {
+    .container {
+        padding: 1rem 1rem;
+    }
+    
+    .profile-card {
+        padding: 2.8rem 1.8rem;
+        gap: 2.2rem;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+    }
+    
+    .name-section h1 {
+        font-size: 2rem;
+    }
+    
+    .avatar-wrapper {
+        width: 126px;
+        height: 126px;
+    }
+}

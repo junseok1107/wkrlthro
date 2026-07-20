@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>나의 특별한 프로필</title>
+    <!-- Google Fonts: Outfit & Noto Sans KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- 배경 장식용 발광 구체 -->
+    <div class="bg-glow bg-glow-1"></div>
+    <div class="bg-glow bg-glow-2"></div>
+
+    <div class="container">
+        <!-- 상단 컨트롤 영역 -->
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
+                <span>MySpace</span>
+            </div>
+            <button id="theme-toggle" class="icon-btn" aria-label="테마 변경">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+        </header>
+
+        <!-- 프로필 카드 메인 -->
+        <main>
+            <div class="profile-card" id="profile-card">
+                <!-- 프로필 이미지 영역 -->
+                <div class="avatar-container">
+                    <div class="avatar-wrapper">
+                        <!-- 기본 SVG 아바타 -->
+                        <img id="avatar-img" src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' stop-color='%238a2be2'/><stop offset='100%' stop-color='%234169e1'/></linearGradient></defs><rect width='100%' height='100%' fill='url(%23g)'/><circle cx='50' cy='38' r='18' fill='%23ffffff' fill-opacity='0.9'/><path d='M25 78 C25 60, 35 58, 50 58 C65 58, 75 60, 75 78 Z' fill='%23ffffff' fill-opacity='0.9'/></svg>" alt="프로필 아바타">
+                        <label for="avatar-upload" class="avatar-edit-badge" title="사진 변경">
+                            <i class="fa-solid fa-camera"></i>
+                        </label>
+                        <input type="file" id="avatar-upload" accept="image/*" style="display: none;">
+                    </div>
+                </div>
+
+                <!-- 프로필 상세 정보 -->
+                <div class="profile-info">
+                    <!-- 이름 & 타이핑 타이틀 -->
+                    <div class="name-section">
+                        <h1 id="profile-name" class="editable" data-placeholder="이름을 입력하세요" contenteditable="false">홍길동</h1>
+                        <!-- 타이핑 애니메이션이 적용될 메인 타이틀 문장 -->
+                        <div class="typing-container">
+                            <span id="typing-text" class="subtitle"></span><span class="cursor">|</span>
+                        </div>
+                    </div>
+
+                    <!-- 정보 상세 리스트 (Glassmorphism 적용 박스들) -->
+                    <div class="info-grid">
+                        <!-- 학년 반 -->
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                                <span>학년 반</span>
+                            </div>
+                            <div id="profile-grade" class="info-value editable" data-placeholder="예: 3학년 2반" contenteditable="false">3학년 1반</div>
+                        </div>
+
+                        <!-- MBTI (신규 추가) -->
+                        <div class="info-item item-highlight-mbti">
+                            <div class="info-label">
+                                <i class="fa-solid fa-brain"></i>
+                                <span>MBTI</span>
+                            </div>
+                            <div id="profile-mbti" class="info-value editable" data-placeholder="예: ENFP" contenteditable="false">ENFP</div>
+                        </div>
+
+                        <!-- 취미 -->
+                        <div class="info-item">
+                            <div class="info-label">
+                                <i class="fa-solid fa-gamepad"></i>
+                                <span>취미</span>
+                            </div>
+                            <div id="profile-hobby" class="info-value editable" data-placeholder="예: 독서, 코딩, 영화 감상" contenteditable="false">코딩 및 피아노 연주</div>
+                        </div>
+
+                        <!-- 한 줄 좌우명 (신규 추가) -->
+                        <div class="info-item item-highlight-motto">
+                            <div class="info-label">
+                                <i class="fa-solid fa-quote-left"></i>
+                                <span>한 줄 좌우명</span>
+                            </div>
+                            <div id="profile-motto" class="info-value editable" data-placeholder="예: 어제보다 나은 오늘을 살자" contenteditable="false">오늘 걷지 않으면 내일은 뛰어야 한다</div>
+                        </div>
+
+                        <!-- 좋아하는 것 -->
+                        <div class="info-item item-highlight-like">
+                            <div class="info-label">
+                                <i class="fa-solid fa-heart"></i>
+                                <span>좋아하는 것</span>
+                            </div>
+                            <div id="profile-likes" class="info-value editable" data-placeholder="예: 따뜻한 커피, 금요일 저녁" contenteditable="false">시원한 바람, 밤하늘 보기, 맛있는 디저트</div>
+                        </div>
+
+                        <!-- 싫어하는 것 -->
+                        <div class="info-item item-highlight-dislike">
+                            <div class="info-label">
+                                <i class="fa-solid fa-heart-crack"></i>
+                                <span>싫어하는 것</span>
+                            </div>
+                            <div id="profile-dislikes" class="info-value editable" data-placeholder="예: 비 오는 월요일, 시끄러운 소음" contenteditable="false">시끄러운 소음, 덜 익은 과일, 복잡한 코드 오류</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 액션 버튼 -->
+                <div class="actions-section">
+                    <button id="edit-btn" class="btn btn-primary">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                        <span id="btn-text">프로필 수정하기</span>
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- 푸터 -->
+        <footer>
+            <p>&copy; 2026 MySpace. Designed with passion.</p>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
