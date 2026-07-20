@@ -25,29 +25,49 @@ document.addEventListener('DOMContentLoaded', () => {
     let isEditMode = false;
 
     /* ==========================================================================
-       1. LocalStorage Data Persistence
+       0. Safe Storage Fallback (크롬/에지 로컬 file:/// 보안 에러 방지)
+       ========================================================================== */
+    const storage = (() => {
+        try {
+            const testKey = '__storage_test__';
+            window.localStorage.setItem(testKey, testKey);
+            window.localStorage.removeItem(testKey);
+            return window.localStorage;
+        } catch (e) {
+            console.warn("로컬 스토리지에 액세스할 수 없어 임시 메모리 저장소를 사용합니다. (로컬 파일 실행 보안 정책 때문일 수 있습니다.)");
+            const memoryStorage = {};
+            return {
+                getItem: (key) => memoryStorage[key] !== undefined ? memoryStorage[key] : null,
+                setItem: (key, value) => { memoryStorage[key] = String(value); },
+                removeItem: (key) => { delete memoryStorage[key]; }
+            };
+        }
+    })();
+
+    /* ==========================================================================
+       1. Data Persistence (Using Safe Storage Helper)
        ========================================================================== */
     const loadProfileData = () => {
         Object.keys(fields).forEach(key => {
-            const savedValue = localStorage.getItem(`profile_${key}`);
+            const savedValue = storage.getItem(`profile_${key}`);
             if (savedValue !== null) {
                 fields[key].textContent = savedValue;
             }
         });
 
-        const savedAvatar = localStorage.getItem('profile_avatar');
+        const savedAvatar = storage.getItem('profile_avatar');
         if (savedAvatar) {
             avatarImg.src = savedAvatar;
         }
 
-        const savedTheme = localStorage.getItem('theme') || 'dark';
+        const savedTheme = storage.getItem('theme') || 'dark';
         document.body.setAttribute('data-theme', savedTheme);
         updateThemeIcon(savedTheme);
     };
 
     const saveProfileData = () => {
         Object.keys(fields).forEach(key => {
-            localStorage.setItem(`profile_${key}`, fields[key].textContent.trim());
+            storage.setItem(`profile_${key}`, fields[key].textContent.trim());
         });
     };
 
@@ -100,7 +120,7 @@ document.addEventListener('DOMContentLoaded', () => {
             reader.onload = (event) => {
                 const base64Data = event.target.result;
                 avatarImg.src = base64Data;
-                localStorage.setItem('profile_avatar', base64Data);
+                storage.setItem('profile_avatar', base64Data);
                 showToast('프로필 이미지가 업데이트되었습니다!');
             };
             reader.readAsDataURL(file);
@@ -124,7 +144,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
         
         document.body.setAttribute('data-theme', newTheme);
-        localStorage.setItem('theme', newTheme);
+        storage.setItem('theme', newTheme);
         updateThemeIcon(newTheme);
     });
 
@@ -170,7 +190,7 @@ document.addEventListener('DOMContentLoaded', () => {
     type();
 
     /* ==========================================================================
-       6. Particle Starry Background Generation (반짝이는 별빛 생성)
+       6. Particle Starry Background Generation
        ========================================================================== */
     const createBackgroundStars = () => {
         const starCount = 45;
@@ -178,12 +198,11 @@ document.addEventListener('DOMContentLoaded', () => {
             const star = document.createElement('div');
             star.className = 'star';
             
-            // Random properties
-            const size = Math.random() * 2.5 + 1; // 1px to 3.5px
+            const size = Math.random() * 2.5 + 1;
             const left = Math.random() * 100;
             const top = Math.random() * 100;
-            const duration = Math.random() * 4 + 3; // 3s to 7s
-            const maxOpacity = Math.random() * 0.7 + 0.3; // 0.3 to 1.0
+            const duration = Math.random() * 4 + 3;
+            const maxOpacity = Math.random() * 0.7 + 0.3;
             
             Object.assign(star.style, {
                 width: `${size}px`,
@@ -201,24 +220,21 @@ document.addEventListener('DOMContentLoaded', () => {
     createBackgroundStars();
 
     /* ==========================================================================
-       7. Interactive Mouse effects: 3D Tilt, Glow Tracker, Cursor Sparkles
+       7. Interactive Mouse effects
        ========================================================================== */
     let lastSparkleTime = 0;
 
-    // Create a magical cursor follow particle
     const createSparkle = (x, y) => {
         const now = Date.now();
-        // Throttle sparkle creation (max 1 sparkle per 35ms) to prevent performance drop
         if (now - lastSparkleTime < 35) return;
         lastSparkleTime = now;
 
         const sparkle = document.createElement('div');
         sparkle.className = 'sparkle';
 
-        const size = Math.random() * 8 + 6; // 6px to 14px
-        const duration = Math.random() * 0.6 + 0.5; // 0.5s to 1.1s
+        const size = Math.random() * 8 + 6;
+        const duration = Math.random() * 0.6 + 0.5;
         
-        // Random neon color for particle trail
         const colors = ['#8b5cf6', '#3b82f6', '#10b981', '#ec4899', '#f59e0b'];
         const randomColor = colors[Math.floor(Math.random() * colors.length)];
 
@@ -233,18 +249,14 @@ document.addEventListener('DOMContentLoaded', () => {
 
         document.body.appendChild(sparkle);
 
-        // Remove element after animation completes
         setTimeout(() => sparkle.remove(), duration * 1000);
     };
 
-    // Main mouse interaction handler
     const handleGlobalMouseMove = (e) => {
-        // 1. Create mouse sparkles
         createSparkle(e.pageX, e.pageY);
 
-        // 2. Dynamic Glow Orbs Easing (구체들이 마우스를 향해 서서히 끌려오게 함)
         if (window.innerWidth >= 768) {
-            const xPercent = (e.clientX / window.innerWidth - 0.5) * 80; // Scale range
+            const xPercent = (e.clientX / window.innerWidth - 0.5) * 80;
             const yPercent = (e.clientY / window.innerHeight - 0.5) * 80;
             
             glow1.style.transform = `translate(${xPercent}px, ${yPercent}px)`;
@@ -252,7 +264,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     };
 
-    // Card-specific Tilt handler
     const handleCardMouseMove = (e) => {
         if (window.innerWidth < 768) {
             profileCard.style.transform = 'none';
@@ -276,7 +287,6 @@ document.addEventListener('DOMContentLoaded', () => {
         profileCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
     };
 
-    // Attach Event Listeners
     window.addEventListener('mousemove', handleGlobalMouseMove);
     profileCard.addEventListener('mousemove', handleCardMouseMove);
     profileCard.addEventListener('mouseleave', handleCardMouseLeave);

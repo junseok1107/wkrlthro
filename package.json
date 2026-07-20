@@ -1,0 +1,16 @@
+{
+  "name": "myspace-portfolio",
+  "version": "1.0.1",
+  "description": "MySpace Personal Portfolio Website",
+  "main": "index.html",
+  "scripts": {
+    "start": "npx -y serve ."
+  },
+  "keywords": [
+    "portfolio",
+    "glassmorphism",
+    "interactive"
+  ],
+  "author": "junseok1107",
+  "license": "ISC"
+}
