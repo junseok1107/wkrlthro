@@ -3,17 +3,17 @@
    ========================================================================== */
 :root {
     /* Dark Theme Colors (Default) */
-    --bg-color: #090a10;
-    --card-bg: rgba(20, 22, 39, 0.55);
-    --card-border: rgba(255, 255, 255, 0.12);
+    --bg-color: #07080d;
+    --card-bg: rgba(18, 20, 35, 0.5);
+    --card-border: rgba(255, 255, 255, 0.1);
     --text-primary: #f9fafb;
     --text-secondary: #cbd5e1;
     --text-muted: #6b7280;
     
     --primary-color: #8b5cf6; /* Violet */
-    --primary-glow: rgba(139, 92, 246, 0.45);
+    --primary-glow: rgba(139, 92, 246, 0.4);
     --secondary-color: #3b82f6; /* Blue */
-    --secondary-glow: rgba(59, 130, 246, 0.35);
+    --secondary-glow: rgba(59, 130, 246, 0.3);
     
     /* Highlight Palette for Grid Items */
     --mbti-color: #10b981; /* Emerald */
@@ -33,8 +33,8 @@
     --dislike-border: rgba(244, 63, 94, 0.2);
     
     --input-focus: rgba(139, 92, 246, 0.35);
-    --shadow-color: rgba(0, 0, 0, 0.55);
-    --glass-blur: 24px;
+    --shadow-color: rgba(0, 0, 0, 0.6);
+    --glass-blur: 28px;
     
     /* Layout Tokens */
     --font-sans: 'Outfit', 'Noto Sans KR', sans-serif;
@@ -44,8 +44,8 @@
 
 [data-theme="light"] {
     /* Light Theme Colors */
-    --bg-color: #f1f5f9;
-    --card-bg: rgba(255, 255, 255, 0.65);
+    --bg-color: #e2e8f0;
+    --card-bg: rgba(255, 255, 255, 0.6);
     --card-border: rgba(255, 255, 255, 0.5);
     --text-primary: #0f172a;
     --text-secondary: #334155;
@@ -73,7 +73,7 @@
     --dislike-border: rgba(225, 29, 72, 0.15);
     
     --input-focus: rgba(124, 58, 237, 0.2);
-    --shadow-color: rgba(15, 23, 42, 0.08);
+    --shadow-color: rgba(15, 23, 42, 0.1);
 }
 
 /* ==========================================================================
@@ -99,38 +99,95 @@ body {
 }
 
 /* ==========================================================================
-   Background Glow Orbs
+   Background Glow Orbs (Dynamic Mouse Follower Easing)
    ========================================================================== */
 .bg-glow {
     position: absolute;
     border-radius: 50%;
     filter: blur(140px);
-    z-index: -1;
-    opacity: 0.55;
+    z-index: -2;
+    opacity: 0.5;
     pointer-events: none;
+    transition: transform 1.8s cubic-bezier(0.1, 0.8, 0.2, 1); /* Easing transition */
 }
 
 .bg-glow-1 {
-    top: -15%;
-    left: -15%;
-    width: 650px;
-    height: 650px;
+    top: -10%;
+    left: -10%;
+    width: 600px;
+    height: 600px;
     background: radial-gradient(circle, var(--primary-glow) 0%, transparent 70%);
-    animation: floatOrb 22s infinite alternate ease-in-out;
 }
 
 .bg-glow-2 {
-    bottom: -15%;
-    right: -15%;
-    width: 750px;
-    height: 750px;
+    bottom: -10%;
+    right: -10%;
+    width: 700px;
+    height: 700px;
     background: radial-gradient(circle, var(--secondary-glow) 0%, transparent 70%);
-    animation: floatOrb 28s infinite alternate-reverse ease-in-out;
 }
 
-@keyframes floatOrb {
-    0% { transform: translate(0, 0) scale(1); }
-    100% { transform: translate(60px, 40px) scale(1.2); }
+/* ==========================================================================
+   Stars Particle Background (반짝이는 별빛)
+   ========================================================================== */
+.stars-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.star {
+    position: absolute;
+    background-color: white;
+    border-radius: 50%;
+    opacity: 0;
+    filter: drop-shadow(0 0 4px white);
+    animation: twinkle var(--duration) infinite ease-in-out;
+}
+
+[data-theme="light"] .star {
+    background-color: var(--primary-color);
+    filter: drop-shadow(0 0 4px var(--primary-glow));
+}
+
+@keyframes twinkle {
+    0%, 100% {
+        opacity: 0;
+        transform: scale(0.3) rotate(0deg);
+    }
+    50% {
+        opacity: var(--max-opacity);
+        transform: scale(1.1) rotate(180deg);
+    }
+}
+
+/* ==========================================================================
+   Cursor Trail Sparkles (마우스 트레일 파티클)
+   ========================================================================== */
+.sparkle {
+    position: absolute;
+    pointer-events: none;
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 999;
+    background: radial-gradient(circle, var(--sparkle-color) 0%, rgba(255, 255, 255, 0) 80%);
+    animation: sparkleFadeOut var(--duration) forwards ease-out;
+}
+
+@keyframes sparkleFadeOut {
+    0% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1) rotate(0deg);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(-50%, -60%) scale(0.1) rotate(180deg);
+    }
 }
 
 /* ==========================================================================
@@ -311,7 +368,6 @@ header {
     text-transform: uppercase;
 }
 
-/* Cursor style & blink animation */
 .cursor {
     font-weight: bold;
     font-size: 1.1rem;

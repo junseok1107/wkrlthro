@@ -14,11 +14,14 @@
 </head>
 <body>
     <!-- 배경 장식용 발광 구체 -->
-    <div class="bg-glow bg-glow-1"></div>
-    <div class="bg-glow bg-glow-2"></div>
+    <div class="bg-glow bg-glow-1" id="glow-1"></div>
+    <div class="bg-glow bg-glow-2" id="glow-2"></div>
+    
+    <!-- 동적 반짝이는 별빛 배경 컨테이너 (재미있는 배경 요소) -->
+    <div class="stars-container" id="stars-container"></div>
 
     <div class="container">
-        <!-- 상단 컨트롤 영역 -->
+        <!-- 上단 컨트롤 영역 -->
         <header>
             <div class="logo">
                 <i class="fa-solid fa-wand-magic-sparkles logo-icon"></i>
@@ -49,7 +52,6 @@
                     <!-- 이름 & 타이핑 타이틀 -->
                     <div class="name-section">
                         <h1 id="profile-name" class="editable" data-placeholder="이름을 입력하세요" contenteditable="false">홍길동</h1>
-                        <!-- 타이핑 애니메이션이 적용될 메인 타이틀 문장 -->
                         <div class="typing-container">
                             <span id="typing-text" class="subtitle"></span><span class="cursor">|</span>
                         </div>
@@ -66,7 +68,7 @@
                             <div id="profile-grade" class="info-value editable" data-placeholder="예: 3학년 2반" contenteditable="false">3학년 1반</div>
                         </div>
 
-                        <!-- MBTI (신규 추가) -->
+                        <!-- MBTI -->
                         <div class="info-item item-highlight-mbti">
                             <div class="info-label">
                                 <i class="fa-solid fa-brain"></i>
@@ -84,7 +86,7 @@
                             <div id="profile-hobby" class="info-value editable" data-placeholder="예: 독서, 코딩, 영화 감상" contenteditable="false">코딩 및 피아노 연주</div>
                         </div>
 
-                        <!-- 한 줄 좌우명 (신규 추가) -->
+                        <!-- 한 줄 좌우명 -->
                         <div class="info-item item-highlight-motto">
                             <div class="info-label">
                                 <i class="fa-solid fa-quote-left"></i>

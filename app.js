@@ -7,8 +7,11 @@ document.addEventListener('DOMContentLoaded', () => {
     const avatarImg = document.getElementById('avatar-img');
     const avatarUpload = document.getElementById('avatar-upload');
     const typingTextEl = document.getElementById('typing-text');
+    const starsContainer = document.getElementById('stars-container');
+    const glow1 = document.getElementById('glow-1');
+    const glow2 = document.getElementById('glow-2');
 
-    // Editable elements (MBTI and Motto fields added!)
+    // Editable elements
     const fields = {
         name: document.getElementById('profile-name'),
         grade: document.getElementById('profile-grade'),
@@ -25,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
        1. LocalStorage Data Persistence
        ========================================================================== */
     const loadProfileData = () => {
-        // Load text values
         Object.keys(fields).forEach(key => {
             const savedValue = localStorage.getItem(`profile_${key}`);
             if (savedValue !== null) {
@@ -33,13 +35,11 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
 
-        // Load avatar image
         const savedAvatar = localStorage.getItem('profile_avatar');
         if (savedAvatar) {
             avatarImg.src = savedAvatar;
         }
 
-        // Load theme
         const savedTheme = localStorage.getItem('theme') || 'dark';
         document.body.setAttribute('data-theme', savedTheme);
         updateThemeIcon(savedTheme);
@@ -58,27 +58,22 @@ document.addEventListener('DOMContentLoaded', () => {
         isEditMode = !isEditMode;
 
         if (isEditMode) {
-            // Enter edit mode
             profileCard.classList.add('edit-active');
             editBtn.classList.add('btn-save-active');
             btnText.textContent = '설정 저장하기';
             editBtn.querySelector('i').className = 'fa-solid fa-floppy-disk';
 
-            // Enable editing
             Object.values(fields).forEach(field => {
                 field.setAttribute('contenteditable', 'true');
             });
 
-            // Focus on name
             fields.name.focus();
         } else {
-            // Exit edit mode & save
             profileCard.classList.remove('edit-active');
             editBtn.classList.remove('btn-save-active');
             btnText.textContent = '프로필 수정하기';
             editBtn.querySelector('i').className = 'fa-solid fa-pen-to-square';
 
-            // Disable editing
             Object.values(fields).forEach(field => {
                 field.setAttribute('contenteditable', 'false');
             });
@@ -91,7 +86,7 @@ document.addEventListener('DOMContentLoaded', () => {
     editBtn.addEventListener('click', toggleEditMode);
 
     /* ==========================================================================
-       3. Avatar Image Upload (Base64)
+       3. Avatar Image Upload
        ========================================================================== */
     avatarUpload.addEventListener('change', (e) => {
         const file = e.target.files[0];
@@ -113,7 +108,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     /* ==========================================================================
-       4. Theme Toggle (Dark / Light)
+       4. Theme Toggle
        ========================================================================== */
     const updateThemeIcon = (theme) => {
         const icon = themeToggle.querySelector('i');
@@ -151,38 +146,114 @@ document.addEventListener('DOMContentLoaded', () => {
         const currentPhrase = phrases[phraseIndex];
         
         if (isDeleting) {
-            // Deleting text
             typingTextEl.textContent = currentPhrase.substring(0, charIndex - 1);
             charIndex--;
-            typingSpeed = 50; // Faster deletion
+            typingSpeed = 50;
         } else {
-            // Typing text
             typingTextEl.textContent = currentPhrase.substring(0, charIndex + 1);
             charIndex++;
-            typingSpeed = 120; // Natural typing speed
+            typingSpeed = 120;
         }
 
         if (!isDeleting && charIndex === currentPhrase.length) {
-            // Full phrase is typed, pause before deleting
             isDeleting = true;
-            typingSpeed = 2200; // Pause at the end
+            typingSpeed = 2200;
         } else if (isDeleting && charIndex === 0) {
-            // Phrase is deleted, move to the next phrase
             isDeleting = false;
             phraseIndex = (phraseIndex + 1) % phrases.length;
-            typingSpeed = 500; // Pause before typing next phrase
+            typingSpeed = 500;
         }
 
         setTimeout(type, typingSpeed);
     };
 
-    // Start Typing Effect
     type();
 
     /* ==========================================================================
-       6. Interactive 3D Card Tilt Effect
+       6. Particle Starry Background Generation (반짝이는 별빛 생성)
        ========================================================================== */
-    const handleMouseMove = (e) => {
+    const createBackgroundStars = () => {
+        const starCount = 45;
+        for (let i = 0; i < starCount; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            
+            // Random properties
+            const size = Math.random() * 2.5 + 1; // 1px to 3.5px
+            const left = Math.random() * 100;
+            const top = Math.random() * 100;
+            const duration = Math.random() * 4 + 3; // 3s to 7s
+            const maxOpacity = Math.random() * 0.7 + 0.3; // 0.3 to 1.0
+            
+            Object.assign(star.style, {
+                width: `${size}px`,
+                height: `${size}px`,
+                left: `${left}%`,
+                top: `${top}%`,
+                '--duration': `${duration}s`,
+                '--max-opacity': maxOpacity
+            });
+            
+            starsContainer.appendChild(star);
+        }
+    };
+    
+    createBackgroundStars();
+
+    /* ==========================================================================
+       7. Interactive Mouse effects: 3D Tilt, Glow Tracker, Cursor Sparkles
+       ========================================================================== */
+    let lastSparkleTime = 0;
+
+    // Create a magical cursor follow particle
+    const createSparkle = (x, y) => {
+        const now = Date.now();
+        // Throttle sparkle creation (max 1 sparkle per 35ms) to prevent performance drop
+        if (now - lastSparkleTime < 35) return;
+        lastSparkleTime = now;
+
+        const sparkle = document.createElement('div');
+        sparkle.className = 'sparkle';
+
+        const size = Math.random() * 8 + 6; // 6px to 14px
+        const duration = Math.random() * 0.6 + 0.5; // 0.5s to 1.1s
+        
+        // Random neon color for particle trail
+        const colors = ['#8b5cf6', '#3b82f6', '#10b981', '#ec4899', '#f59e0b'];
+        const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+        Object.assign(sparkle.style, {
+            left: `${x}px`,
+            top: `${y}px`,
+            width: `${size}px`,
+            height: `${size}px`,
+            '--sparkle-color': randomColor,
+            '--duration': `${duration}s`
+        });
+
+        document.body.appendChild(sparkle);
+
+        // Remove element after animation completes
+        setTimeout(() => sparkle.remove(), duration * 1000);
+    };
+
+    // Main mouse interaction handler
+    const handleGlobalMouseMove = (e) => {
+        // 1. Create mouse sparkles
+        createSparkle(e.pageX, e.pageY);
+
+        // 2. Dynamic Glow Orbs Easing (구체들이 마우스를 향해 서서히 끌려오게 함)
+        if (window.innerWidth >= 768) {
+            const xPercent = (e.clientX / window.innerWidth - 0.5) * 80; // Scale range
+            const yPercent = (e.clientY / window.innerHeight - 0.5) * 80;
+            
+            glow1.style.transform = `translate(${xPercent}px, ${yPercent}px)`;
+            glow2.style.transform = `translate(${-xPercent}px, ${-yPercent}px)`;
+        }
+    };
+
+    // Card-specific Tilt handler
+    const handleCardMouseMove = (e) => {
         if (window.innerWidth < 768) {
             profileCard.style.transform = 'none';
             return;
@@ -195,22 +266,23 @@ document.addEventListener('DOMContentLoaded', () => {
         const mouseX = e.clientX - cardRect.left - cardWidth / 2;
         const mouseY = e.clientY - cardRect.top - cardHeight / 2;
 
-        // Max 6 degrees tilt for smoother experience with floating cards
         const rotateX = -(mouseY / (cardHeight / 2)) * 6;
         const rotateY = (mouseX / (cardWidth / 2)) * 6;
 
         profileCard.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
     };
 
-    const handleMouseLeave = () => {
+    const handleCardMouseLeave = () => {
         profileCard.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
     };
 
-    profileCard.addEventListener('mousemove', handleMouseMove);
-    profileCard.addEventListener('mouseleave', handleMouseLeave);
+    // Attach Event Listeners
+    window.addEventListener('mousemove', handleGlobalMouseMove);
+    profileCard.addEventListener('mousemove', handleCardMouseMove);
+    profileCard.addEventListener('mouseleave', handleCardMouseLeave);
 
     /* ==========================================================================
-       7. Toast Notification Utility
+       8. Toast Notification Utility
        ========================================================================== */
     const showToast = (message) => {
         const oldToast = document.querySelector('.toast-notification');
